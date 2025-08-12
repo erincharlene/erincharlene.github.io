@@ -1,1 +1,116 @@
-this is new 
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My GitHub Page</title>
+    <!-- Use Tailwind CSS for a modern, clean look -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Import the Inter font for a clean, modern feel */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-snap-type: y mandatory; /* Enable scroll snapping for the vertical axis */
+            overflow-y: scroll;
+        }
+
+        /* Style for each full-screen section */
+        .section {
+            scroll-snap-align: start; /* Snap to the start of each section */
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Container for the content inside each section */
+        .content-container {
+            max-width: 900px;
+            padding: 2rem;
+            border-radius: 1rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* Class to apply the fade-in effect */
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <!-- Section 1: Home/Hero Section -->
+    <section id="home" class="section bg-gray-900">
+        <div class="content-container">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">Hello, I'm a Developer</h1>
+            <p class="text-xl md:text-2xl text-gray-300">Welcome to my personal GitHub page. I build modern, responsive web applications.</p>
+        </div>
+    </section>
+
+    <!-- Section 2: Projects Section -->
+    <section id="projects" class="section bg-gray-800">
+        <div class="content-container">
+            <h2 class="text-4xl md:text-6xl font-bold mb-4">My Projects</h2>
+            <p class="text-lg md:text-xl text-gray-400">
+                Explore a collection of my work. From front-end designs to back-end services, I'm passionate about creating meaningful software.
+            </p>
+            <div class="mt-8 flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
+                <a href="#" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition-colors">
+                    View My Portfolio
+                </a>
+                <a href="#" class="bg-gray-700 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition-colors">
+                    Contact Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: About/Contact Section -->
+    <section id="about" class="section bg-gray-900">
+        <div class="content-container">
+            <h2 class="text-4xl md:text-6xl font-bold mb-4">About Me</h2>
+            <p class="text-lg md:text-xl text-gray-300">
+                I am a passionate software developer with expertise in JavaScript, React, and Node.js. I'm always looking for new challenges and opportunities to learn.
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // Use an IntersectionObserver to detect when a section is in view
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // When a section enters the viewport, add the fade-in class to its content
+                        entry.target.querySelector('.content-container').classList.add('fade-in');
+                    } else {
+                        // When a section leaves the viewport, remove the fade-in class
+                        entry.target.querySelector('.content-container').classList.remove('fade-in');
+                    }
+                });
+            }, {
+                root: null, // Use the viewport as the root
+                threshold: 0.5 // Trigger when at least 50% of the section is visible
+            });
+
+            // Observe each section
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
